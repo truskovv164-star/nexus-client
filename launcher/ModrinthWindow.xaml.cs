@@ -19,6 +19,13 @@ public enum ModrinthContentType
     ResourcePacks
 }
 
+public sealed class InstalledEntry
+{
+    public string Name { get; init; } = "";
+    public string FullPath { get; init; } = "";
+    public string SizeLabel { get; init; } = "";
+}
+
 public sealed class ModrinthProject
 {
     public string ProjectId { get; init; } = "";
@@ -28,13 +35,14 @@ public sealed class ModrinthProject
     public string DownloadsLabel => $"{Downloads:N0} downloads";
 }
 
-public partial class ModrinthWindow : Window
+public partial class ModrinthWindow : UserControl
 {
     private const string GameVersion = "1.21.11";
     private static readonly HttpClient Http = CreateHttpClient();
     private readonly string _instanceDirectory;
     private readonly ModrinthContentType _contentType;
     private readonly ObservableCollection<ModrinthProject> _projects = new();
+    private readonly ObservableCollection<InstalledEntry> _installed = new();
     private bool _busy;
 
     public ModrinthWindow(string instanceDirectory, ModrinthContentType contentType)
@@ -43,6 +51,9 @@ public partial class ModrinthWindow : Window
         _instanceDirectory = instanceDirectory;
         _contentType = contentType;
         ResultsList.ItemsSource = _projects;
+        InstalledList.ItemsSource = _installed;
+        CategoryBox.SelectedIndex = 0;
+        Loaded += (_, _) => RefreshInstalled();
 
         if (contentType == ModrinthContentType.Mods)
         {
@@ -80,22 +91,21 @@ public partial class ModrinthWindow : Window
     {
         if (_busy) return;
         var query = SearchBox.Text.Trim();
-        if (query.Length == 0)
-        {
-            SetStatus("Введи название для поиска.");
-            return;
-        }
-
         SetBusy(true, "Ищем проекты на Modrinth...");
         _projects.Clear();
         try
         {
             var projectType = _contentType == ModrinthContentType.Mods ? "mod" : "resourcepack";
-            var facets = _contentType == ModrinthContentType.Mods
-                ? new[] { new[] { "project_type:mod" }, new[] { "versions:" + GameVersion }, new[] { "categories:fabric" } }
-                : new[] { new[] { "project_type:resourcepack" }, new[] { "versions:" + GameVersion } };
-            var facetJson = Uri.EscapeDataString(JsonSerializer.Serialize(facets));
-            var url = $"https://api.modrinth.com/v2/search?query={Uri.EscapeDataString(query)}&facets={facetJson}&limit=30&index=relevance";
+            var facetList = _contentType == ModrinthContentType.Mods
+                ? new List<string[]> { new[] { "project_type:mod" }, new[] { "versions:" + GameVersion }, new[] { "categories:fabric" } }
+                : new List<string[]> { new[] { "project_type:resourcepack" }, new[] { "versions:" + GameVersion } };
+            if (_contentType == ModrinthContentType.Mods &&
+                CategoryBox.SelectedItem is ComboBoxItem categoryItem &&
+                !string.IsNullOrWhiteSpace(categoryItem.Tag?.ToString()))
+                facetList.Add(new[] { "categories:" + categoryItem.Tag });
+            var facetJson = Uri.EscapeDataString(JsonSerializer.Serialize(facetList));
+            var queryPart = string.IsNullOrWhiteSpace(query) ? "" : "query=" + Uri.EscapeDataString(query) + "&";
+            var url = $"https://api.modrinth.com/v2/search?{queryPart}facets={facetJson}&limit=50&index=relevance";
             using var response = await Http.GetAsync(url);
             response.EnsureSuccessStatusCode();
             using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
@@ -139,6 +149,7 @@ public partial class ModrinthWindow : Window
 
             var installed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             await InstallVersionAsync(version.Value, installed);
+            RefreshInstalled();
             SetStatus($"Установлено: {project.Title}. Файлы находятся в {TargetDirectory}");
             MessageBox.Show($"«{project.Title}» установлен в отдельный профиль NEXUS.",
                 "NEXUS LAUNCHER", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -299,7 +310,7 @@ public partial class ModrinthWindow : Window
             Filter = "Resource packs (*.zip;*.mcpack)|*.zip;*.mcpack",
             Multiselect = true
         };
-        if (dialog.ShowDialog(this) != true) return;
+        if (dialog.ShowDialog(Application.Current.MainWindow) != true) return;
 
         Directory.CreateDirectory(TargetDirectory);
         var imported = 0;
@@ -334,6 +345,7 @@ public partial class ModrinthWindow : Window
             message += "\n\nНе импортировано:\n" + string.Join("\n", rejected);
         message += "\n\nВажно: обычные Bedrock .mcpack-паки несовместимы с Minecraft Java. Поддерживаются только .mcpack-архивы, внутри которых есть pack.mcmeta.";
         SetStatus(message);
+        RefreshInstalled();
         MessageBox.Show(message, "NEXUS LAUNCHER", MessageBoxButton.OK,
             rejected.Count == 0 ? MessageBoxImage.Information : MessageBoxImage.Warning);
     }
@@ -346,6 +358,7 @@ public partial class ModrinthWindow : Window
         SearchButtonEnabled(!busy);
         InstallButton.IsEnabled = !busy && ResultsList.SelectedItem is ModrinthProject;
         ImportButton.IsEnabled = !busy;
+        RemoveButton.IsEnabled = !busy && InstalledList.SelectedItem is InstalledEntry;
         if (message is not null) SetStatus(message);
     }
 
@@ -358,5 +371,59 @@ public partial class ModrinthWindow : Window
     private void ResultsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         InstallButton.IsEnabled = !_busy && ResultsList.SelectedItem is ModrinthProject;
+    }
+
+    private async void CategoryBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (IsLoaded && _contentType == ModrinthContentType.Mods)
+            await SearchAsync();
+    }
+
+    private void RefreshInstalled_Click(object sender, RoutedEventArgs e) => RefreshInstalled();
+
+    private void RefreshInstalled()
+    {
+        if (InstalledList is null) return;
+        Directory.CreateDirectory(TargetDirectory);
+        _installed.Clear();
+        foreach (var file in Directory.EnumerateFiles(TargetDirectory)
+                     .Where(path => _contentType == ModrinthContentType.Mods
+                         ? path.EndsWith(".jar", StringComparison.OrdinalIgnoreCase)
+                         : path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)))
+        {
+            var info = new FileInfo(file);
+            _installed.Add(new InstalledEntry
+            {
+                Name = info.Name,
+                FullPath = info.FullName,
+                SizeLabel = $"{Math.Max(1, info.Length / 1024)} KB"
+            });
+        }
+        InstalledCountText.Text = $"{_installed.Count} файлов";
+        RemoveButton.IsEnabled = !_busy && InstalledList.SelectedItem is InstalledEntry;
+    }
+
+    private void InstalledList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        RemoveButton.IsEnabled = !_busy && InstalledList.SelectedItem is InstalledEntry;
+    }
+
+    private void RemoveInstalled_Click(object sender, RoutedEventArgs e)
+    {
+        if (InstalledList.SelectedItem is not InstalledEntry item) return;
+        var answer = MessageBox.Show(
+            $"Удалить файл «{item.Name}» из профиля NEXUS?",
+            "NEXUS LAUNCHER", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (answer != MessageBoxResult.Yes) return;
+        try
+        {
+            if (File.Exists(item.FullPath)) File.Delete(item.FullPath);
+            RefreshInstalled();
+            SetStatus($"Удалён файл: {item.Name}");
+        }
+        catch (Exception ex)
+        {
+            SetStatus("Не удалось удалить файл: " + ex.Message);
+        }
     }
 }
