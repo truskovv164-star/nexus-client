@@ -49,3 +49,5 @@
 .faq-grid a{color:#a99bff}
 @media(max-width:900px){.interface{grid-template-columns:1fr;gap:35px}.palette-card{max-width:520px;width:100%}.pricing-grid{grid-template-columns:1fr;max-width:520px}.price-card{min-height:0}.price-card>p{min-height:0}}
 @media(max-width:600px){.interface{padding-top:70px;padding-bottom:75px}.interface h2,.buy h2{font-size:40px}.faq-grid{grid-template-columns:1fr}.faq{padding-bottom:75px}.payment-note{width:100%}.pricing-grid{gap:12px}}
+
+/* Trigger a fresh Vercel production deployment after reconnecting Git. */
