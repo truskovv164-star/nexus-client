@@ -3,9 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <SolidColorBrush x:Key="BackgroundBrush" Color="#090711"/>
-        <SolidColorBrush x:Key="PanelBrush" Color="#141020"/>
-        <SolidColorBrush x:Key="AccentBrush" Color="#9B5CFF"/>
-        <SolidColorBrush x:Key="MutedBrush" Color="#A79DBB"/>
+        <SolidColorBrush x:Key="WindowBrush" Color="#090D18"/>
+        <SolidColorBrush x:Key="PanelBrush" Color="#171C2D"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#806BFF"/>
+        <SolidColorBrush x:Key="AccentTextBrush" Color="#B8ADFF"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#F3F5FC"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#9BA6C0"/>
     </Application.Resources>
 </Application>
