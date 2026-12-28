@@ -386,6 +386,7 @@ public partial class MainWindow : Window
             SetStatus("Не удалось запустить игру.");
             MessageBox.Show(
                 "Ошибка запуска NEXUS:\n\n" + ex.Message +
+                "\n\nПолный журнал: " + Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NEXUS Launcher", "launcher.log") +
                 "\n\nПроверь подключение к интернету и наличие Java 21. " +
                 "Существующие файлы .minecraft лаунчер не удаляет.",
                 "NEXUS LAUNCHER", MessageBoxButton.OK, MessageBoxImage.Error);
