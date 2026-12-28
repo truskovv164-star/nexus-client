@@ -1,0 +1,84 @@
+<Window x:Class="NexusLauncher.ModrinthWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NEXUS · MODRINTH" Width="820" Height="650"
+        MinWidth="700" MinHeight="540" WindowStartupLocation="CenterOwner"
+        Background="#090711" Foreground="#F6F1FF" FontFamily="Segoe UI">
+    <Window.Resources>
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Background" Value="#9253EE"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="SearchField" TargetType="TextBox">
+            <Setter Property="Background" Value="#151020"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3A2A50"/>
+            <Setter Property="Padding" Value="13,10"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock x:Name="HeaderTitle" Text="MODRINTH MODS" FontSize="24" FontWeight="ExtraBold"/>
+            <TextBlock x:Name="HeaderSubtitle" Text="Совместимые проекты для Minecraft 1.21.11 · Fabric"
+                       Foreground="#A99ABD" Margin="0,5,0,18"/>
+        </StackPanel>
+        <Grid Grid.Row="1" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="SearchBox" Style="{StaticResource SearchField}"
+                     VerticalContentAlignment="Center" KeyDown="SearchBox_KeyDown"/>
+            <Button Grid.Column="1" Content="ПОИСК" Style="{StaticResource ActionButton}"
+                    Margin="8,0,0,0" Click="SearchButton_Click"/>
+            <Button x:Name="ImportButton" Grid.Column="2" Content="ИМПОРТ .ZIP / .MCPACK"
+                    Background="#211832" Foreground="#E9DFFF" BorderBrush="#493267"
+                    BorderThickness="1" Padding="13,10" Margin="8,0,0,0"
+                    Click="ImportButton_Click"/>
+        </Grid>
+        <Border Grid.Row="2" Background="#110D1B" BorderBrush="#30213F" BorderThickness="1" CornerRadius="14">
+            <ListBox x:Name="ResultsList" Background="Transparent" BorderThickness="0"
+                     Foreground="#F6F1FF" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#171122" CornerRadius="10" Padding="13" Margin="8,7,8,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="14"/>
+                                    <TextBlock Text="{Binding Description}" Foreground="#A99ABD"
+                                               FontSize="11" TextWrapping="Wrap" MaxHeight="34" Margin="0,4,12,0"/>
+                                    <TextBlock Text="{Binding DownloadsLabel}" Foreground="#8F7BAA" FontSize="10" Margin="0,5,0,0"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="›" FontSize="26" Foreground="#B98DFF"
+                                           VerticalAlignment="Center" Margin="8,0"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+        <Grid Grid.Row="3" Margin="0,13,0,0">
+            <TextBlock x:Name="StatusText" Text="Ищи моды и ресурспаки — файлы устанавливаются только в профиль NEXUS."
+                       Foreground="#A99ABD" FontSize="11" VerticalAlignment="Center" TextWrapping="Wrap"/>
+            <Button x:Name="InstallButton" Grid.Column="1" Content="УСТАНОВИТЬ В NEXUS"
+                    Style="{StaticResource ActionButton}" HorizontalAlignment="Right"
+                    Click="InstallButton_Click" IsEnabled="False"/>
+        </Grid>
+    </Grid>
+</Window>
