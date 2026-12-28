@@ -1,4 +1,4 @@
-# NEXUS 30-day licenses
+# NEXUS subscription licenses (30 / 90 days)
 
 The launcher does not trust the PC clock. It validates every launch against the NEXUS API, and a license is bound to the first PC that activates it.
 
@@ -23,9 +23,9 @@ Send a POST request to:
 
 `https://nexus-client1.vercel.app/api/admin/create-license`
 
-Include the header `x-admin-secret: YOUR_LICENSE_ADMIN_SECRET` and a JSON body `{}`.
+Include the header `x-admin-secret: YOUR_LICENSE_ADMIN_SECRET` and a JSON body `{"durationDays":30}` or `{"durationDays":90}`.
 
-The API returns a one-time key and an expiry timestamp exactly 30 days after issuance. Send that key to the customer after confirming payment. Do not share the admin secret.
+The API returns a one-time key and an expiry timestamp exactly 30 or 90 days after issuance, based on `durationDays` (`30` or `90`). Send that key to the customer after confirming payment. Do not share the admin secret.
 
 Example PowerShell:
 
@@ -36,11 +36,11 @@ Invoke-RestMethod -Method Post -Uri "https://nexus-client1.vercel.app/api/admin/
 
 ## 4. Customer activation
 
-The customer pastes the key into NEXUS Launcher → Settings → Monthly Access. The API binds it to that PC. Every time the player presses Play, the launcher checks the license against server time. Expired, revoked, offline, or different-device licenses are rejected.
+The customer pastes the key into NEXUS Launcher → Settings → Monthly Access. The owner can create 30- or 90-day keys from Settings → Administration by entering the Vercel `LICENSE_ADMIN_SECRET`; the secret is not saved by the launcher. The API binds it to that PC. Every time the player presses Play, the launcher checks the license against server time. Expired, revoked, offline, or different-device licenses are rejected.
 
 ## Important operating notes
 
-- The validity period is 30 × 24 hours from key creation, not a calendar month.
+- The validity period is 30 × 24 or 90 × 24 hours from key creation, not a calendar month.
 - One key is intended for one PC.
 - This is an online check: the launcher needs internet access to start the game.
 - To revoke a key, change its `status` to `revoked` in the Supabase table.
