@@ -259,6 +259,47 @@ public partial class MainWindow : Window
         }
     }
 
+    private async void CreateLicenseButton_Click(object sender, RoutedEventArgs e)
+    {
+        CreateLicenseButton.IsEnabled = false;
+        AdminLicenseStatusText.Text = "Создаём ключ на сервере...";
+        CreatedLicenseKeyBox.Clear();
+        try
+        {
+            var durationDays = LicenseDurationSelector.SelectedIndex == 1 ? 90 : 30;
+            var result = await LicenseService.CreateLicenseAsync(AdminSecretBox.Password, durationDays);
+            if (result.Success)
+            {
+                CreatedLicenseKeyBox.Text = result.Key;
+                AdminLicenseStatusText.Text = result.ExpiresAt.HasValue
+                    ? $"Готово. Действует до {result.ExpiresAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}. Передай этот ключ покупателю."
+                    : result.Message;
+                AdminSecretBox.Clear();
+            }
+            else
+            {
+                AdminLicenseStatusText.Text = result.Message;
+            }
+        }
+        catch (Exception ex)
+        {
+            AdminLicenseStatusText.Text = "Ошибка создания ключа: " + ex.Message;
+        }
+        finally
+        {
+            CreateLicenseButton.IsEnabled = true;
+        }
+    }
+
+    private void CopyCreatedLicenseButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (!string.IsNullOrWhiteSpace(CreatedLicenseKeyBox.Text))
+        {
+            Clipboard.SetText(CreatedLicenseKeyBox.Text);
+            AdminLicenseStatusText.Text = "Ключ скопирован. Теперь отправь его покупателю.";
+        }
+    }
+
     private void RamSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
         if (RamLabel != null)
