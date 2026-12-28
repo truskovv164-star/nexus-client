@@ -1,0 +1,31 @@
+name: Build NEXUS Launcher
+
+on:
+  push:
+    paths:
+      - "launcher/**"
+      - ".github/workflows/build-launcher.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish Windows x64 launcher
+        run: dotnet publish launcher/NexusLauncher.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true
+      - name: Upload launcher
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-LAUNCHER-Windows-x64
+          path: launcher/bin/Release/net8.0-windows/win-x64/publish/NEXUS Launcher.exe
+          if-no-files-found: error
+          retention-days: 30
