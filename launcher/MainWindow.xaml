@@ -102,8 +102,8 @@
                             <TextBlock Text="N" FontSize="27" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <StackPanel Margin="13,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="NEXUS" FontSize="19" FontWeight="Black" LetterSpacing="2"/>
-                            <TextBlock Text="CLIENT LAUNCHER" FontSize="9" Foreground="#98A2BC" LetterSpacing="2"/>
+                            <TextBlock Text="NEXUS" FontSize="19" FontWeight="Black"/>
+                            <TextBlock Text="CLIENT LAUNCHER" FontSize="9" Foreground="#98A2BC"/>
                         </StackPanel>
                     </StackPanel>
                     <TextBlock Grid.Column="1" Text="MINECRAFT 1.21.11  ·  FABRIC" Foreground="#AAB4D1"
@@ -124,7 +124,7 @@
                 <Border Grid.Column="0" Background="#A8111524" BorderBrush="#263047" BorderThickness="1" CornerRadius="18" Padding="12">
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Top">
-                            <TextBlock Text="WORKSPACE" FontSize="9" FontWeight="Bold" Foreground="#7885A4" Margin="12,10,0,13" LetterSpacing="2"/>
+                            <TextBlock Text="WORKSPACE" FontSize="9" FontWeight="Bold" Foreground="#7885A4" Margin="12,10,0,13"/>
                             <RadioButton x:Name="HomeNav" Content="⌂   Главная" GroupName="Navigation" Style="{StaticResource NavButton}" IsChecked="True" Checked="Navigation_Changed" Tag="0"/>
                             <RadioButton Content="▦   Моды" GroupName="Navigation" Style="{StaticResource NavButton}" Checked="Navigation_Changed" Tag="1"/>
                             <RadioButton Content="▧   Ресурспаки" GroupName="Navigation" Style="{StaticResource NavButton}" Checked="Navigation_Changed" Tag="2"/>
@@ -143,18 +143,18 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="0.85*"/></Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center" Margin="12,0,24,0">
                             <Border Background="#28254A" CornerRadius="20" Padding="11,6" HorizontalAlignment="Left">
-                                <TextBlock Text="✦  YOUR NEXT LEVEL STARTS HERE" FontSize="9" FontWeight="Bold" Foreground="#C5B9FF" LetterSpacing="1"/>
+                                <TextBlock Text="✦  YOUR NEXT LEVEL STARTS HERE" FontSize="9" FontWeight="Bold" Foreground="#C5B9FF"/>
                             </Border>
                             <TextBlock Text="YOUR GAME.&#x0a;YOUR RULES." FontSize="48" FontWeight="ExtraBold" LineHeight="54" Margin="0,20,0,0"/>
                             <TextBlock Text="Один лаунчер для твоего NEXUS-мира." FontSize="16" Foreground="#A9B2C9" Margin="0,13,0,28"/>
                             <Border Background="#C4111728" BorderBrush="#303A55" BorderThickness="1" CornerRadius="18" Padding="21">
                                 <StackPanel>
-                                    <TextBlock Text="ИГРОВОЙ НИК" FontSize="9" FontWeight="Bold" Foreground="#8793B0" LetterSpacing="1.5"/>
+                                    <TextBlock Text="ИГРОВОЙ НИК" FontSize="9" FontWeight="Bold" Foreground="#8793B0"/>
                                     <TextBox x:Name="NicknameBox" Style="{StaticResource Field}" Margin="0,9,0,19" Text="Player" MaxLength="16"/>
                                     <Grid>
                                         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel>
-                                            <TextBlock Text="ОПЕРАТИВНАЯ ПАМЯТЬ" FontSize="9" FontWeight="Bold" Foreground="#8793B0" LetterSpacing="1"/>
+                                            <TextBlock Text="ОПЕРАТИВНАЯ ПАМЯТЬ" FontSize="9" FontWeight="Bold" Foreground="#8793B0"/>
                                             <TextBlock x:Name="RamLabel" Text="4096 MB" FontSize="15" FontWeight="SemiBold" Margin="0,5,0,0"/>
                                         </StackPanel>
                                         <Slider x:Name="RamSlider" Grid.Column="1" Width="190" Minimum="2048" Maximum="8192"
@@ -169,17 +169,17 @@
                         </StackPanel>
                         <Border Grid.Column="1" Background="#D0101525" BorderBrush="#303A55" BorderThickness="1" CornerRadius="22" Padding="23" VerticalAlignment="Center">
                             <StackPanel>
-                                <TextBlock Text="NEXUS VISUAL" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" LetterSpacing="2"/>
+                                <TextBlock Text="NEXUS VISUAL" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}"/>
                                 <TextBlock Text="0.1.2" FontSize="42" FontWeight="ExtraBold" Margin="0,5,0,0"/>
                                 <TextBlock Text="Fabric Edition  ·  1.21.11" Foreground="#9BA6C0" FontSize="12"/>
                                 <Border Height="1" Background="#2A344C" Margin="0,22,0,18"/>
-                                <TextBlock Text="YOUR PROFILE" Foreground="#7785A3" FontSize="9" FontWeight="Bold" LetterSpacing="1.5"/>
+                                <TextBlock Text="YOUR PROFILE" Foreground="#7785A3" FontSize="9" FontWeight="Bold"/>
                                 <TextBlock x:Name="GamePathText" Text="%APPDATA%\.minecraft" FontSize="11" Foreground="#C2CBE0" TextWrapping="Wrap" Margin="0,7,0,16"/>
                                 <Button x:Name="FolderButton" Content="ОТКРЫТЬ ПРОФИЛЬ" Style="{StaticResource SoftButton}" Click="FolderButton_Click"/>
                                 <Button x:Name="ModsFolderButton" Content="ОТКРЫТЬ ПАПКУ MODS" Style="{StaticResource SoftButton}" Margin="0,9,0,0" Click="ModsFolderButton_Click"/>
                                 <Border Background="#1B2034" CornerRadius="10" Padding="12" Margin="0,18,0,0">
                                     <StackPanel>
-                                        <TextBlock Text="БЫСТРЫЙ СТАРТ" FontSize="9" Foreground="#8793B0" FontWeight="Bold" LetterSpacing="1"/>
+                                        <TextBlock Text="БЫСТРЫЙ СТАРТ" FontSize="9" Foreground="#8793B0" FontWeight="Bold"/>
                                         <TextBlock Text="Моды и ресурспаки находятся прямо в боковом меню." FontSize="11" Foreground="#BBC5DC" TextWrapping="Wrap" Margin="0,5,0,0"/>
                                     </StackPanel>
                                 </Border>
