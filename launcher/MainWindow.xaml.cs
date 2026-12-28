@@ -387,7 +387,7 @@ public partial class MainWindow : Window
     }
 
 
-    private static async Task InstallWithManifestRetryAsync(Func<Task> install, string version)
+    private static async Task InstallWithManifestRetryAsync(Func<ValueTask> install, string version)
     {
         const int maxAttempts = 6;
         for (var attempt = 1; ; attempt++)
