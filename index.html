@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080a12">
-  <meta name="description" content="NEXUS CLIENT — визуальные возможности и настройки Minecraft в одном клиенте.">
-  <title>NEXUS CLIENT — Minecraft visuals</title>
+  <meta name="description" content="NEXUS CLIENT — визуальный Minecraft-клиент: настраиваемые эффекты, HUD, цвета и инструменты производительности.">
+  <title>NEXUS CLIENT — настрой Minecraft под себя</title>
   <link rel="icon" href="assets/nexus-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,53 +14,68 @@
 </head>
 <body>
   <div class="glow glow-one"></div><div class="glow glow-two"></div>
-  <header class="nav wrap">
-    <a class="brand" href="#"><img src="assets/nexus-logo.svg" alt="Nexus logo"><span>NEXUS<span class="accent">.</span></span></a>
-    <nav><a href="#features">Возможности</a><a href="#about">О клиенте</a><a href="#buy">Покупка</a></nav>
-    <a class="nav-cta" href="#buy">Получить доступ <span>↗</span></a>
+  <header class="nav wrap" id="top">
+    <a class="brand" href="#top"><img src="assets/nexus-logo.svg" alt="Nexus logo"><span>NEXUS<span class="accent">.</span></span></a>
+    <nav><a href="#features">Возможности</a><a href="#interface">Интерфейс</a><a href="#buy">Тарифы</a><a href="#faq">FAQ</a></nav>
+    <a class="nav-cta" href="#buy">Выбрать доступ <span>↗</span></a>
   </header>
 
   <main>
     <section class="hero wrap">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> NEXT LEVEL MINECRAFT EXPERIENCE</div>
+        <div class="eyebrow"><span class="pulse"></span> YOUR GAME. YOUR STYLE.</div>
         <h1>Твой Minecraft.<br><span>Твои правила.</span></h1>
-        <p class="lead">NEXUS CLIENT — аккуратный набор визуальных настроек и удобных инструментов, чтобы настроить игру под себя.</p>
-        <div class="hero-actions"><a class="button primary" href="#buy">Скоро в продаже <span>↗</span></a><a class="button secondary" href="#features">Изучить возможности</a></div>
-        <div class="proof"><div class="avatars"><i>N</i><i>✦</i><i>+</i></div><span>Создан для тех, кто ценит контроль и стиль</span></div>
+        <p class="lead">NEXUS CLIENT — визуальный клиент с гибкой настройкой эффектов, HUD и интерфейса. Собери собственный стиль и настрой игру под себя.</p>
+        <div class="hero-actions"><a class="button primary" href="#buy">Выбрать тариф <span>↗</span></a><a class="button secondary" href="#features">Возможности клиента</a></div>
+        <div class="proof"><div class="avatars"><i>N</i><i>✦</i><i>+</i></div><span>Настраиваемый интерфейс · Визуалы · HUD</span></div>
       </div>
       <div class="visual-card">
-        <div class="window-top"><div class="dots"><i></i><i></i><i></i></div><span>NEXUS / VISUAL PANEL</span><b>● ONLINE</b></div>
+        <div class="window-top"><div class="dots"><i></i><i></i><i></i></div><span>NEXUS / VISUAL PANEL</span><b>● CLIENT UI</b></div>
         <div class="mock-ui">
-          <aside><div class="mini-logo">N</div><div class="side-icon active">◈</div><div class="side-icon">⌘</div><div class="side-icon">◇</div><div class="side-icon">⚙</div></aside>
+          <aside><div class="mini-logo">N</div><div class="side-icon active">◈</div><div class="side-icon">⌖</div><div class="side-icon">▦</div><div class="side-icon">⚙</div></aside>
           <div class="panel">
-            <div class="panel-heading"><div><small>PERSONALIZATION</small><h3>Visual settings</h3></div><span class="tag">1.21+</span></div>
-            <div class="setting"><div><b>Hit Color</b><small>Customize hit feedback</small></div><span class="toggle on"></span></div>
-            <div class="setting"><div><b>Custom Crosshair</b><small>Choose your own style</small></div><span class="toggle on"></span></div>
-            <div class="setting"><div><b>Performance mode</b><small>Reduce visual overhead</small></div><span class="toggle"></span></div>
-            <div class="setting"><div><b>HUD editor</b><small>Arrange interface elements</small></div><span class="toggle on"></span></div>
-            <div class="color-row"><span>Accent color</span><i></i><i></i><i></i><i></i><strong>#7C6CFF</strong></div>
+            <div class="panel-heading"><div><small>VISUAL SETTINGS</small><h3>Настройки визуалов</h3></div><span class="tag">1.21.11</span></div>
+            <div class="setting"><div><b>Hitbox</b><small>Цвет и отображение хитбоксов</small></div><span class="toggle on"></span></div>
+            <div class="setting"><div><b>Custom Crosshair</b><small>Настройка прицела</small></div><span class="toggle on"></span></div>
+            <div class="setting"><div><b>Target Effects</b><small>Цвета и эффекты цели</small></div><span class="toggle on"></span></div>
+            <div class="setting"><div><b>HUD Editor</b><small>Расположение элементов HUD</small></div><span class="toggle on"></span></div>
+            <div class="color-row"><span>Цвет темы</span><i></i><i></i><i></i><i></i><strong>#806FFF</strong></div>
           </div>
         </div>
-        <div class="floating-chip"><span>✦</span><div><b>Built around you</b><small>Personalize your experience</small></div></div>
+        <div class="floating-chip"><span>✦</span><div><b>Твой стиль — твои настройки</b><small>Цвета · Эффекты · Интерфейс</small></div></div>
       </div>
     </section>
 
-    <section class="stats wrap"><div><strong>01</strong><span>Единый стиль</span></div><div><strong>02</strong><span>Гибкие настройки</span></div><div><strong>03</strong><span>Удобный интерфейс</span></div><div><strong>∞</strong><span>Твой игровой стиль</span></div></section>
+    <section class="stats wrap"><div><strong>01</strong><span>Визуальные настройки</span></div><div><strong>02</strong><span>Персонализация HUD</span></div><div><strong>03</strong><span>Настройка цветов</span></div><div><strong>1.21.11</strong><span>Minecraft · Fabric</span></div></section>
 
     <section class="section wrap" id="features">
-      <div class="section-head"><div class="eyebrow">WHAT YOU GET</div><h2>Всё важное.<br><span>Ничего лишнего.</span></h2><p>Инструменты, которые помогают сделать игровой интерфейс удобнее и выразительнее.</p></div>
+      <div class="section-head"><div class="eyebrow">NEXUS FEATURES</div><h2>Больше контроля.<br><span>Больше своего стиля.</span></h2><p>Настраивай внешний вид и удобство игры через единый интерфейс NEXUS.</p></div>
       <div class="feature-grid">
-        <article class="feature"><div class="feature-icon">◈</div><h3>Визуальные эффекты</h3><p>Настраиваемые визуальные элементы, цвета и эффекты для собственного стиля.</p><span>01 / VISUALS</span></article>
-        <article class="feature"><div class="feature-icon">⌁</div><h3>Настройка интерфейса</h3><p>Удобная организация HUD и параметров, чтобы нужная информация была под рукой.</p><span>02 / CONTROL</span></article>
-        <article class="feature"><div class="feature-icon">↗</div><h3>Режим производительности</h3><p>Настройки для снижения лишней визуальной нагрузки. Реальный FPS зависит от ПК и сборки.</p><span>03 / PERFORMANCE</span></article>
+        <article class="feature"><div class="feature-icon">⌖</div><h3>Hitbox и визуальные эффекты</h3><p>Включай отображение хитбоксов и подбирай цвета под собственную игровую тему.</p><span>01 / VISUALS</span></article>
+        <article class="feature"><div class="feature-icon">▦</div><h3>HUD и интерфейс</h3><p>Настраивай расположение элементов HUD и делай интерфейс удобным для себя.</p><span>02 / HUD EDITOR</span></article>
+        <article class="feature"><div class="feature-icon">◈</div><h3>Цвета и оформление</h3><p>Выбирай акцентные цвета и настраивай визуальную подачу элементов клиента.</p><span>03 / CUSTOMIZATION</span></article>
+        <article class="feature"><div class="feature-icon">✧</div><h3>Настраиваемые визуалы</h3><p>Персонализируй доступные визуальные эффекты и параметры отображения.</p><span>04 / EFFECTS</span></article>
+        <article class="feature"><div class="feature-icon">↗</div><h3>Опции производительности</h3><p>Используй настройки, которые помогают уменьшить лишнюю визуальную нагрузку. Прирост FPS зависит от компьютера и сборки.</p><span>05 / PERFORMANCE</span></article>
+        <article class="feature"><div class="feature-icon">⚙</div><h3>Единая панель управления</h3><p>Категории, переключатели, иконки и параметры собраны в одном понятном интерфейсе.</p><span>06 / CONTROL</span></article>
       </div>
     </section>
 
-    <section class="about wrap" id="about"><div class="about-mark">N<span>.</span></div><div><div class="eyebrow">THE NEXUS APPROACH</div><h2>Настрой под себя.</h2><p>NEXUS CLIENT создаётся с упором на визуальную цельность, понятное управление и персонализацию. Совместимость и производительность зависят от версии Minecraft, модов и оборудования.</p></div></section>
+    <section class="interface wrap" id="interface">
+      <div class="interface-copy"><div class="eyebrow">ONE DESIGN LANGUAGE</div><h2>Один стиль.<br><span>Везде.</span></h2><p>Сайт и интерфейс клиента выдержаны в общей визуальной системе: тёмная AMOLED-основа, акцентные цвета, единые иконки, шрифты и логика переключателей.</p><div class="interface-points"><span>✓ Категории и переключатели</span><span>✓ Настраиваемая цветовая палитра</span><span>✓ Единые иконки и типографика</span></div></div>
+      <div class="palette-card"><div class="palette-top"><span>THEME CUSTOMIZER</span><span class="tag">LIVE STYLE</span></div><div class="palette-title">Выбери акцент</div><div class="swatches"><i class="violet"></i><i class="blue"></i><i class="cyan"></i><i class="pink"></i><i class="green"></i><i class="orange"></i></div><div class="preview-setting"><span><b>Визуальные эффекты</b><small>Параметры отображения</small></span><span class="toggle on"></span></div><div class="preview-setting"><span><b>Пользовательский HUD</b><small>Настройка элементов</small></span><span class="toggle on"></span></div><div class="preview-setting"><span><b>Режим производительности</b><small>Снижение визуальной нагрузки</small></span><span class="toggle"></span></div></div>
+    </section>
 
-    <section class="buy wrap" id="buy"><div><div class="eyebrow">GET NEXUS</div><h2>Готов перейти<br>на новый уровень?</h2><p>Информация о версиях, стоимости и способах оплаты появится здесь после запуска продаж.</p></div><div class="buy-card"><div class="buy-logo"><img src="assets/nexus-logo.svg" alt=""><b>NEXUS CLIENT</b></div><div class="price">Скоро <small>откроем доступ</small></div><ul><li>✓ Информация о функциях</li><li>✓ Поддержка и обновления</li><li>✓ Способы оплаты будут объявлены отдельно</li></ul><a class="button primary full" href="https://t.me/" target="_blank" rel="noopener">Следить за запуском ↗</a><small class="fine">Ссылка на ваш Telegram пока не настроена — замените её в index.html.</small></div></section>
+    <section class="buy wrap" id="buy">
+      <div class="buy-intro"><div class="eyebrow">CHOOSE YOUR ACCESS</div><h2>Твой доступ<br><span>к NEXUS.</span></h2><p>Выбери срок доступа. Оплата — через СБП после оформления заказа. JAR-файл выдаётся после подтверждения оплаты.</p><div class="payment-note"><span>₽</span><div><b>Оплата через СБП</b><small>Подтверждение платежа перед выдачей файла</small></div></div></div>
+      <div class="pricing-grid">
+        <article class="price-card"><div class="plan-period">01 MONTH</div><h3>1 месяц</h3><div class="price">149 <small>₽</small></div><p>Доступ к NEXUS CLIENT на 30 дней.</p><a class="button secondary full" href="https://t.me/plumstingray?text=Здравствуйте!%20Хочу%20купить%20NEXUS%20CLIENT%20на%201%20месяц%20за%20149%20рублей.%20Оплата%20через%20СБП." target="_blank" rel="noopener">Оформить через СБП ↗</a></article>
+        <article class="price-card featured"><div class="popular">ВЫГОДНЫЙ ВАРИАНТ</div><div class="plan-period">03 MONTHS</div><h3>3 месяца</h3><div class="price">300 <small>₽</small></div><p>Доступ к NEXUS CLIENT на 90 дней.</p><a class="button primary full" href="https://t.me/plumstingray?text=Здравствуйте!%20Хочу%20купить%20NEXUS%20CLIENT%20на%203%20месяца%20за%20300%20рублей.%20Оплата%20через%20СБП." target="_blank" rel="noopener">Оформить через СБП ↗</a></article>
+        <article class="price-card"><div class="plan-period">LIFETIME</div><h3>Навсегда</h3><div class="price">649 <small>₽</small></div><p>Бессрочный доступ к приобретённой версии.</p><a class="button secondary full" href="https://t.me/plumstingray?text=Здравствуйте!%20Хочу%20купить%20NEXUS%20CLIENT%20навсегда%20за%20649%20рублей.%20Оплата%20через%20СБП." target="_blank" rel="noopener">Оформить через СБП ↗</a></article>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq"><div class="eyebrow">QUESTIONS</div><h2>Частые вопросы</h2><div class="faq-grid"><article><h3>Как оплатить?</h3><p>Нажми «Оформить через СБП». Откроется Telegram для согласования оплаты. После проверки платежа будет выдан файл клиента.</p></article><article><h3>Какая версия Minecraft?</h3><p>Текущая целевая версия проекта — Minecraft 1.21.11 с Fabric. Перед установкой проверь требования конкретного релиза.</p></article><article><h3>Гарантирован ли прирост FPS?</h3><p>Нет универсальной гарантии FPS: результат зависит от процессора, видеокарты, памяти, настроек и других модов. На сайте не обещаем фиксированный прирост.</p></article><article><h3>Куда обратиться за помощью?</h3><p>Напиши разработчику в Telegram: <a href="https://t.me/plumstingray" target="_blank" rel="noopener">@plumstingray</a>.</p></article></div></section>
   </main>
-  <footer class="footer wrap"><a class="brand" href="#"><img src="assets/nexus-logo.svg" alt=""><span>NEXUS<span class="accent">.</span></span></a><span>© 2026 NEXUS CLIENT. Неофициальный сторонний проект.</span><a href="#top">Наверх ↑</a></footer>
+  <footer class="footer wrap"><a class="brand" href="#top"><img src="assets/nexus-logo.svg" alt=""><span>NEXUS<span class="accent">.</span></span></a><span>© 2026 NEXUS CLIENT. Неофициальный сторонний проект.</span><a href="#top">Наверх ↑</a></footer>
 </body>
 </html>
