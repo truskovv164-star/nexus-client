@@ -191,9 +191,30 @@ public partial class ModrinthWindow : Window
             !fileName.EndsWith(".jar", StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("Modrinth вернул файл, который не является JAR-модом.");
 
+        var destinationName = Path.GetFileName(fileName);
+        if (_contentType == ModrinthContentType.ResourcePacks &&
+            destinationName.EndsWith(".mcpack", StringComparison.OrdinalIgnoreCase))
+            destinationName = Path.ChangeExtension(destinationName, ".zip");
+
         SetStatus("Скачиваем " + fileName + "...");
-        var destination = Path.Combine(TargetDirectory, Path.GetFileName(fileName));
+        var destination = Path.Combine(TargetDirectory, destinationName);
         await DownloadVerifiedAsync(downloadUrl, destination, selectedFile);
+
+        if (_contentType == ModrinthContentType.ResourcePacks)
+        {
+            try
+            {
+                using var packArchive = ZipFile.OpenRead(destination);
+                if (!packArchive.Entries.Any(entry =>
+                    string.Equals(entry.FullName, "pack.mcmeta", StringComparison.OrdinalIgnoreCase)))
+                    throw new InvalidDataException("Этот файл не является Java resource pack: отсутствует pack.mcmeta.");
+            }
+            catch
+            {
+                if (File.Exists(destination)) File.Delete(destination);
+                throw;
+            }
+        }
 
         if (_contentType != ModrinthContentType.Mods ||
             !version.TryGetProperty("dependencies", out var dependencies))
