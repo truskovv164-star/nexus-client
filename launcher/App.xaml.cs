@@ -56,6 +56,9 @@ public partial class App : System.Windows.Application
         }
     }
 
+    internal static void LogException(string title, Exception exception) =>
+        WriteLog(title, exception.ToString());
+
     private static void WriteLog(string title, string details)
     {
         try
