@@ -340,7 +340,7 @@ public partial class MainWindow : Window
 
             SetStatus("Подготовка Minecraft 1.21.11...");
             Progress.Value = 5;
-            await launcher.InstallAsync(MinecraftVersion);
+            await InstallWithManifestRetryAsync(() => launcher.InstallAsync(MinecraftVersion), MinecraftVersion);
 
             SetStatus("Установка Fabric Loader...");
             Progress.Value = 30;
@@ -357,7 +357,7 @@ public partial class MainWindow : Window
 
             SetStatus("Проверка игровых файлов...");
             Progress.Value = 75;
-            await launcher.InstallAsync(fabricVersion);
+            await InstallWithManifestRetryAsync(() => launcher.InstallAsync(fabricVersion), fabricVersion);
 
             SetStatus("Запуск Minecraft...");
             Progress.Value = 95;
@@ -383,6 +383,26 @@ public partial class MainWindow : Window
                 "Существующие файлы .minecraft лаунчер не удаляет.",
                 "NEXUS LAUNCHER", MessageBoxButton.OK, MessageBoxImage.Error);
             SetBusy(false);
+        }
+    }
+
+
+    private static async Task InstallWithManifestRetryAsync(Func<Task> install, string version)
+    {
+        const int maxAttempts = 6;
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                await install();
+                return;
+            }
+            catch (IOException ex) when (
+                ex.Message.Contains("version_manifest_v2.json", StringComparison.OrdinalIgnoreCase) &&
+                attempt < maxAttempts)
+            {
+                await Task.Delay(TimeSpan.FromSeconds(Math.Min(attempt * 2, 10)));
+            }
         }
     }
 
