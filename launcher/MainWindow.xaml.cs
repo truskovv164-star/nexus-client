@@ -311,6 +311,7 @@ public partial class MainWindow : Window
             Directory.CreateDirectory(modsDirectory);
             var modPath = Path.Combine(modsDirectory, "nexus-visual-0.1.2.jar");
             await DownloadAndVerifyModAsync(modPath);
+            RemoveObsoleteNexusVisualMods(modsDirectory, modPath);
 
             SetStatus("Проверка игровых файлов...");
             Progress.Value = 75;
@@ -368,6 +369,20 @@ public partial class MainWindow : Window
         finally
         {
             if (File.Exists(temporary)) File.Delete(temporary);
+        }
+    }
+
+    private static void RemoveObsoleteNexusVisualMods(string modsDirectory, string currentModPath)
+    {
+        foreach (var file in Directory.EnumerateFiles(modsDirectory, "nexus-visual*.jar"))
+        {
+            if (string.Equals(Path.GetFullPath(file), Path.GetFullPath(currentModPath), StringComparison.OrdinalIgnoreCase))
+                continue;
+            var name = Path.GetFileName(file);
+            if (System.Text.RegularExpressions.Regex.IsMatch(
+                    name, @"^nexus-visual(?:-\\d+(?:\\.\\d+){1,2})?\\.jar$",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+                File.Delete(file);
         }
     }
 
