@@ -26,6 +26,11 @@ public partial class MainWindow : Window
         InitializeComponent();
         GamePathText.Text = _gameDirectory;
         Directory.CreateDirectory(_gameDirectory);
+        Directory.CreateDirectory(Path.Combine(_gameDirectory, "mods"));
+        Directory.CreateDirectory(Path.Combine(_gameDirectory, "resourcepacks"));
+        Directory.CreateDirectory(Path.Combine(_gameDirectory, "shaderpacks"));
+        Directory.CreateDirectory(Path.Combine(_gameDirectory, "config"));
+        Directory.CreateDirectory(Path.Combine(_gameDirectory, "screenshots"));
     }
 
     private void RamSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
