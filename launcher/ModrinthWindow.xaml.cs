@@ -330,19 +330,8 @@ public partial class ModrinthWindow : Window
 
     private void SearchButtonEnabled(bool enabled)
     {
-        foreach (var button in FindVisualChildren<Button>(this))
-            if (button.Content?.ToString() == "ПОИСК") button.IsEnabled = enabled;
+        SearchButton.IsEnabled = enabled;
         SearchBox.IsEnabled = enabled;
-    }
-
-    private static IEnumerable<T> FindVisualChildren<T>(DependencyObject parent) where T : DependencyObject
-    {
-        for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(parent); i++)
-        {
-            var child = System.Windows.Media.VisualTreeHelper.GetChild(parent, i);
-            if (child is T typed) yield return typed;
-            foreach (var descendant in FindVisualChildren<T>(child)) yield return descendant;
-        }
     }
 
     private void ResultsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
