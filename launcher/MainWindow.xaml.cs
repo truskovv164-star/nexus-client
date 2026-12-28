@@ -380,7 +380,7 @@ public partial class MainWindow : Window
                 continue;
             var name = Path.GetFileName(file);
             if (System.Text.RegularExpressions.Regex.IsMatch(
-                    name, @"^nexus-visual(?:-\\d+(?:\\.\\d+){1,2})?\\.jar$",
+                    name, @"^nexus-visual(?:-\d+(?:\.\d+){1,2})?\.jar$",
                     System.Text.RegularExpressions.RegexOptions.IgnoreCase))
                 File.Delete(file);
         }
