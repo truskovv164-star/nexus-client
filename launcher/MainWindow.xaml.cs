@@ -8,7 +8,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Shapes;
 using CmlLib.Core;
 using CmlLib.Core.Auth;
 using CmlLib.Core.ModLoaders.FabricMC;
