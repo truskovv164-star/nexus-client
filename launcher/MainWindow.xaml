@@ -242,6 +242,21 @@
                                     <TextBlock x:Name="LicenseStatusText" Text="Лицензия не активирована." Foreground="#AAB4D1" FontSize="10" TextWrapping="Wrap" Margin="0,10,0,0"/>
                                 </StackPanel>
                             </Border>
+                            <Border Background="#C4111728" BorderBrush="#5A4D8A" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,14,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="ADMINISTRATION · СОЗДАНИЕ КЛЮЧЕЙ" FontWeight="Bold" FontSize="13"/>
+                                    <TextBlock Text="Только для владельца NEXUS. Введи секрет администратора из настроек Vercel — он не сохраняется в лаунчере." Foreground="#8995B0" FontSize="11" TextWrapping="Wrap" Margin="0,5,0,12"/>
+                                    <PasswordBox x:Name="AdminSecretBox" Height="38" Padding="11,8" Background="#111421" Foreground="White" BorderBrush="#37415D" BorderThickness="1"/>
+                                    <ComboBox x:Name="LicenseDurationSelector" Height="36" Margin="0,10,0,0" SelectedIndex="0">
+                                        <ComboBoxItem Content="30 дней"/>
+                                        <ComboBoxItem Content="90 дней"/>
+                                    </ComboBox>
+                                    <Button x:Name="CreateLicenseButton" Content="СОЗДАТЬ КЛЮЧ ПОДПИСКИ" Style="{StaticResource ActionButton}" Margin="0,10,0,0" Click="CreateLicenseButton_Click"/>
+                                    <TextBox x:Name="CreatedLicenseKeyBox" Height="38" Padding="11,8" Margin="0,10,0,0" IsReadOnly="True" Background="#111421" Foreground="#9FE8C0" BorderBrush="#37415D" BorderThickness="1" ToolTip="Созданный ключ появится здесь"/>
+                                    <Button Content="КОПИРОВАТЬ КЛЮЧ" Style="{StaticResource SoftButton}" Margin="0,8,0,0" Click="CopyCreatedLicenseButton_Click"/>
+                                    <TextBlock x:Name="AdminLicenseStatusText" Text="Ключи создаются только после настройки сервера лицензий." Foreground="#AAB4D1" FontSize="10" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                                </StackPanel>
+                            </Border>
                         </StackPanel>
                     </ScrollViewer>
                 </Grid>
