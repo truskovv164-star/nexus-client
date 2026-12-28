@@ -148,6 +148,13 @@ public partial class MainWindow : Window
         });
     }
 
+    private void ModsFolderButton_Click(object sender, RoutedEventArgs e)
+    {
+        var modsDirectory = Path.Combine(_gameDirectory, "mods");
+        Directory.CreateDirectory(modsDirectory);
+        Process.Start(new ProcessStartInfo { FileName = modsDirectory, UseShellExecute = true });
+    }
+
     private void ModsButton_Click(object sender, RoutedEventArgs e)
     {
         new ModrinthWindow(_gameDirectory, ModrinthContentType.Mods) { Owner = this }.ShowDialog();
@@ -165,6 +172,7 @@ public partial class MainWindow : Window
         _busy = value;
         PlayButton.IsEnabled = !value;
         FolderButton.IsEnabled = !value;
+        ModsFolderButton.IsEnabled = !value;
         NicknameBox.IsEnabled = !value;
         RamSlider.IsEnabled = !value;
         PlayButton.Content = value ? "УСТАНОВКА..." : "УСТАНОВИТЬ И PLAY";
