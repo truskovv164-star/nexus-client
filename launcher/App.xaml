@@ -1,0 +1,11 @@
+<Application x:Class="NexusLauncher.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="BackgroundBrush" Color="#090711"/>
+        <SolidColorBrush x:Key="PanelBrush" Color="#141020"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#9B5CFF"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#A79DBB"/>
+    </Application.Resources>
+</Application>
