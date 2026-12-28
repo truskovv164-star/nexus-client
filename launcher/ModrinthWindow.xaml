@@ -41,7 +41,7 @@
             </Grid.ColumnDefinitions>
             <TextBox x:Name="SearchBox" Style="{StaticResource SearchField}"
                      VerticalContentAlignment="Center" KeyDown="SearchBox_KeyDown"/>
-            <Button Grid.Column="1" Content="ПОИСК" Style="{StaticResource ActionButton}"
+            <Button x:Name="SearchButton" Grid.Column="1" Content="ПОИСК" Style="{StaticResource ActionButton}"
                     Margin="8,0,0,0" Click="SearchButton_Click"/>
             <Button x:Name="ImportButton" Grid.Column="2" Content="ИМПОРТ .ZIP / .MCPACK"
                     Background="#211832" Foreground="#E9DFFF" BorderBrush="#493267"
@@ -50,7 +50,7 @@
         </Grid>
         <Border Grid.Row="2" Background="#110D1B" BorderBrush="#30213F" BorderThickness="1" CornerRadius="14">
             <ListBox x:Name="ResultsList" Background="Transparent" BorderThickness="0"
-                     Foreground="#F6F1FF" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                     Foreground="#F6F1FF" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="ResultsList_SelectionChanged">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Border Background="#171122" CornerRadius="10" Padding="13" Margin="8,7,8,0">
