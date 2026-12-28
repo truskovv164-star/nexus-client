@@ -98,8 +98,12 @@
                     <TextBlock Text="ПАПКА ИГРЫ" Foreground="#8F839F" FontSize="10" FontWeight="Bold"/>
                     <TextBlock x:Name="GamePathText" Text="%APPDATA%\.minecraft" FontSize="12"
                                Foreground="#C5B7D9" TextWrapping="Wrap" Margin="0,5,0,18"/>
-                    <Button x:Name="FolderButton" Content="ОТКРЫТЬ ПАПКУ" Style="{StaticResource SecondaryButton}"
+                    <Button x:Name="FolderButton" Content="ОТКРЫТЬ ПАПКУ NEXUS" Style="{StaticResource SecondaryButton}"
                             HorizontalAlignment="Stretch" Click="FolderButton_Click"/>
+                    <Button Content="MODRINTH — МОДЫ" Style="{StaticResource SecondaryButton}"
+                            Margin="0,9,0,0" HorizontalAlignment="Stretch" Click="ModsButton_Click"/>
+                    <Button Content="РЕСУРСПАКИ" Style="{StaticResource SecondaryButton}"
+                            Margin="0,9,0,0" HorizontalAlignment="Stretch" Click="ResourcePacksButton_Click"/>
                     <TextBlock Text="Offline-профиль: ник без Microsoft" FontSize="11" Foreground="#887D98"
                                TextWrapping="Wrap" Margin="0,18,0,0"/>
                 </StackPanel>
