@@ -1,4 +1,5 @@
 using System.IO;
+using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
 
@@ -6,6 +7,29 @@ namespace NexusLauncher;
 
 public partial class App : System.Windows.Application
 {
+    private Mutex? _singleInstanceMutex;
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        _singleInstanceMutex = new Mutex(true, @"Local\\NEXUSLauncher_SingleInstance", out var createdNew);
+        if (!createdNew)
+        {
+            MessageBox.Show("NEXUS Launcher уже запущен. Переключись на открытое окно и не запускай второй экземпляр.",
+                "NEXUS LAUNCHER", MessageBoxButton.OK, MessageBoxImage.Information);
+            Shutdown();
+            return;
+        }
+
+        base.OnStartup(e);
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        try { _singleInstanceMutex?.ReleaseMutex(); } catch { }
+        _singleInstanceMutex?.Dispose();
+        base.OnExit(e);
+    }
+
     private static readonly string LogDirectory = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "NEXUS Launcher");
