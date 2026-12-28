@@ -11,7 +11,7 @@ public partial class App : System.Windows.Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
-        _singleInstanceMutex = new Mutex(true, @"Local\\NEXUSLauncher_SingleInstance", out var createdNew);
+        _singleInstanceMutex = new Mutex(true, @"Local\NEXUSLauncher_SingleInstance", out var createdNew);
         if (!createdNew)
         {
             MessageBox.Show("NEXUS Launcher уже запущен. Переключись на открытое окно и не запускай второй экземпляр.",
