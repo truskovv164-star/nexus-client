@@ -332,21 +332,25 @@ public partial class MainWindow : Window
         }
 
         SetBusy(true);
+        var launchPhase = "Подготовка папки игры";
         try
         {
             Directory.CreateDirectory(_gameDirectory);
             var path = new MinecraftPath(_gameDirectory);
             var launcher = new MinecraftLauncher(path);
 
+            launchPhase = "Установка Minecraft 1.21.11 (version manifest)";
             SetStatus("Подготовка Minecraft 1.21.11...");
             Progress.Value = 5;
             await InstallWithManifestRetryAsync(() => launcher.InstallAsync(MinecraftVersion), MinecraftVersion);
 
+            launchPhase = "Установка Fabric Loader";
             SetStatus("Установка Fabric Loader...");
             Progress.Value = 30;
             var fabric = new FabricInstaller(Http);
             var fabricVersion = await fabric.Install(MinecraftVersion, path);
 
+            launchPhase = "Загрузка мода NEXUS VISUAL";
             SetStatus("Загрузка NEXUS VISUAL 0.1.2...");
             Progress.Value = 55;
             var modsDirectory = Path.Combine(_gameDirectory, "mods");
@@ -355,10 +359,12 @@ public partial class MainWindow : Window
             await DownloadAndVerifyModAsync(modPath);
             RemoveObsoleteNexusVisualMods(modsDirectory, modPath);
 
+            launchPhase = "Проверка игровых файлов Minecraft/Fabric";
             SetStatus("Проверка игровых файлов...");
             Progress.Value = 75;
             await InstallWithManifestRetryAsync(() => launcher.InstallAsync(fabricVersion), fabricVersion);
 
+            launchPhase = "Формирование и запуск процесса Minecraft";
             SetStatus("Запуск Minecraft...");
             Progress.Value = 95;
             var options = new MLaunchOption
@@ -376,6 +382,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
+            App.LogException("GAME LAUNCH FAILED", $"Этап: {launchPhase}\nПапка игры: {_gameDirectory}\nВерсия Minecraft: {MinecraftVersion}\n{ex}");
             SetStatus("Не удалось запустить игру.");
             MessageBox.Show(
                 "Ошибка запуска NEXUS:\n\n" + ex.Message +
