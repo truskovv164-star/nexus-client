@@ -41,6 +41,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        HomeNav.IsChecked = true;
         GamePathText.Text = _gameDirectory;
         Directory.CreateDirectory(_gameDirectory);
         Directory.CreateDirectory(Path.Combine(_gameDirectory, "mods"));
