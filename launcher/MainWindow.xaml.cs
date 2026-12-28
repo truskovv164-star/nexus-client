@@ -15,8 +15,10 @@ public partial class MainWindow : Window
     private const string MinecraftVersion = "1.21.11";
     private const string ModUrl = "https://raw.githubusercontent.com/truskovv164-star/nexus-client/main/files/nexus-visual-0.1.2.jar";
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(5) };
-    private readonly string _gameDirectory = Path.Combine(
+    private readonly string _minecraftDirectory = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft");
+    private readonly string _gameDirectory = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft", "instances", "NEXUS-1.21.11-Fabric");
     private bool _busy;
 
     public MainWindow()
@@ -139,6 +141,16 @@ public partial class MainWindow : Window
             FileName = _gameDirectory,
             UseShellExecute = true
         });
+    }
+
+    private void ModsButton_Click(object sender, RoutedEventArgs e)
+    {
+        new ModrinthWindow(_gameDirectory, ModrinthContentType.Mods) { Owner = this }.ShowDialog();
+    }
+
+    private void ResourcePacksButton_Click(object sender, RoutedEventArgs e)
+    {
+        new ModrinthWindow(_gameDirectory, ModrinthContentType.ResourcePacks) { Owner = this }.ShowDialog();
     }
 
     private void SetStatus(string value) => Dispatcher.Invoke(() => StatusText.Text = value);
