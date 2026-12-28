@@ -43,8 +43,8 @@
                         <TextBlock Text="N" FontSize="25" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Margin="13,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="NEXUS" FontSize="19" FontWeight="Black" CharacterSpacing="180"/>
-                        <TextBlock Text="CLIENT LAUNCHER" FontSize="9" Foreground="#A99ABD" CharacterSpacing="180"/>
+                        <TextBlock Text="NEXUS" FontSize="19" FontWeight="Black"/>
+                        <TextBlock Text="CLIENT LAUNCHER" FontSize="9" Foreground="#A99ABD"/>
                     </StackPanel>
                 </StackPanel>
                 <TextBlock Grid.Column="1" Text="MINECRAFT 1.21.11  •  FABRIC" Foreground="#B69AE0"
@@ -64,13 +64,13 @@
                            Foreground="#B7ADC8" Margin="0,16,0,30"/>
                 <Border Background="#151020" BorderBrush="#33234A" BorderThickness="1" CornerRadius="18" Padding="20">
                     <StackPanel>
-                        <TextBlock Text="ИГРОВОЙ НИК" FontSize="10" FontWeight="Bold" Foreground="#A99ABD" CharacterSpacing="130"/>
+                        <TextBlock Text="ИГРОВОЙ НИК" FontSize="10" FontWeight="Bold" Foreground="#A99ABD"/>
                         <TextBox x:Name="NicknameBox" Style="{StaticResource Field}" Margin="0,9,0,18"
                                  Text="Player" MaxLength="16"/>
                         <Grid>
                             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="ОПЕРАТИВНАЯ ПАМЯТЬ" FontSize="10" FontWeight="Bold" Foreground="#A99ABD" CharacterSpacing="100"/>
+                                <TextBlock Text="ОПЕРАТИВНАЯ ПАМЯТЬ" FontSize="10" FontWeight="Bold" Foreground="#A99ABD"/>
                                 <TextBlock x:Name="RamLabel" Text="4096 MB" FontSize="15" FontWeight="SemiBold" Margin="0,5,0,0"/>
                             </StackPanel>
                             <Slider x:Name="RamSlider" Grid.Column="1" Width="190" Minimum="2048" Maximum="8192"
@@ -87,15 +87,15 @@
             <Border Grid.Column="1" Background="#120D1D" BorderBrush="#35244C" BorderThickness="1"
                     CornerRadius="24" Padding="25" VerticalAlignment="Center">
                 <StackPanel>
-                    <TextBlock Text="NEXUS VISUAL" FontSize="12" FontWeight="Bold" Foreground="#B98DFF" CharacterSpacing="170"/>
+                    <TextBlock Text="NEXUS VISUAL" FontSize="12" FontWeight="Bold" Foreground="#B98DFF"/>
                     <TextBlock Text="0.1.2" FontSize="38" FontWeight="ExtraBold" Margin="0,6,0,2"/>
                     <TextBlock Text="Fabric Edition" Foreground="#A99ABD" FontSize="13"/>
                     <Border Height="1" Background="#30213F" Margin="0,22,0,18"/>
-                    <TextBlock Text="ВЕРСИЯ ИГРЫ" Foreground="#8F839F" FontSize="10" FontWeight="Bold" CharacterSpacing="130"/>
+                    <TextBlock Text="ВЕРСИЯ ИГРЫ" Foreground="#8F839F" FontSize="10" FontWeight="Bold"/>
                     <TextBlock Text="Minecraft 1.21.11" FontSize="16" FontWeight="SemiBold" Margin="0,5,0,16"/>
-                    <TextBlock Text="ЗАГРУЗЧИК" Foreground="#8F839F" FontSize="10" FontWeight="Bold" CharacterSpacing="130"/>
+                    <TextBlock Text="ЗАГРУЗЧИК" Foreground="#8F839F" FontSize="10" FontWeight="Bold"/>
                     <TextBlock Text="Fabric Loader · latest" FontSize="16" FontWeight="SemiBold" Margin="0,5,0,16"/>
-                    <TextBlock Text="ПАПКА ИГРЫ" Foreground="#8F839F" FontSize="10" FontWeight="Bold" CharacterSpacing="130"/>
+                    <TextBlock Text="ПАПКА ИГРЫ" Foreground="#8F839F" FontSize="10" FontWeight="Bold"/>
                     <TextBlock x:Name="GamePathText" Text="%APPDATA%\.minecraft" FontSize="12"
                                Foreground="#C5B7D9" TextWrapping="Wrap" Margin="0,5,0,18"/>
                     <Button x:Name="FolderButton" Content="ОТКРЫТЬ ПАПКУ" Style="{StaticResource SecondaryButton}"
