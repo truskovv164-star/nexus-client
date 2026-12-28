@@ -25,6 +25,7 @@ public partial class MainWindow : Window
     private readonly string _settingsPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NEXUS Launcher", "settings.json");
     private bool _busy;
+    private bool _licenseValid;
     private bool _loadingSettings;
     private bool _changingTheme;
 
@@ -52,6 +53,7 @@ public partial class MainWindow : Window
         ResourcePacksHost.Content = new ModrinthWindow(_gameDirectory, ModrinthContentType.ResourcePacks);
 
         LoadSettings();
+        PlayButton.IsEnabled = false;
     }
 
     private void LoadSettings()
@@ -140,7 +142,7 @@ public partial class MainWindow : Window
         SettingsPage.Visibility = page == "3" ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private void Window_Loaded(object sender, RoutedEventArgs e)
+    private async void Window_Loaded(object sender, RoutedEventArgs e)
     {
         OrbOne.BeginAnimation(TranslateTransform.XProperty,
             new DoubleAnimation(-25, 45, TimeSpan.FromSeconds(15)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever });
@@ -153,6 +155,7 @@ public partial class MainWindow : Window
         CreateSnow();
         if (_settings.Snow)
             SnowCanvas.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(700)));
+        await CheckLicenseAsync();
     }
 
     private void CreateSnow()
@@ -218,6 +221,43 @@ public partial class MainWindow : Window
         SaveSettings();
     }
 
+    private async Task CheckLicenseAsync()
+    {
+        LicenseStatusText.Text = "Проверяем лицензию...";
+        var result = await LicenseService.ValidateAsync();
+        _licenseValid = result.Valid;
+        LicenseStatusText.Text = result.Valid && result.ExpiresAt.HasValue
+            ? $"Активна до {result.ExpiresAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}. {result.Message}"
+            : result.Message;
+        PlayButton.IsEnabled = _licenseValid && !_busy;
+    }
+
+    private async void ActivateLicenseButton_Click(object sender, RoutedEventArgs e)
+    {
+        ActivateLicenseButton.IsEnabled = false;
+        LicenseStatusText.Text = "Активируем ключ и привязываем его к этому компьютеру...";
+        try
+        {
+            var result = await LicenseService.ActivateAsync(LicenseKeyBox.Text);
+            _licenseValid = result.Valid;
+            LicenseStatusText.Text = result.Valid && result.ExpiresAt.HasValue
+                ? $"Лицензия активна до {result.ExpiresAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}."
+                : result.Message;
+            PlayButton.IsEnabled = _licenseValid && !_busy;
+            if (result.Valid) LicenseKeyBox.Clear();
+        }
+        catch (Exception ex)
+        {
+            _licenseValid = false;
+            LicenseStatusText.Text = "Ошибка активации: " + ex.Message;
+            PlayButton.IsEnabled = false;
+        }
+        finally
+        {
+            ActivateLicenseButton.IsEnabled = true;
+        }
+    }
+
     private void RamSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
         if (RamLabel != null)
@@ -227,6 +267,18 @@ public partial class MainWindow : Window
     private async void PlayButton_Click(object sender, RoutedEventArgs e)
     {
         if (_busy) return;
+        var license = await LicenseService.ValidateAsync();
+        _licenseValid = license.Valid;
+        LicenseStatusText.Text = license.Valid && license.ExpiresAt.HasValue
+            ? $"Лицензия активна до {license.ExpiresAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}."
+            : license.Message;
+        if (!license.Valid)
+        {
+            PlayButton.IsEnabled = false;
+            MessageBox.Show("Для запуска NEXUS нужна действующая месячная лицензия.\n\n" + license.Message,
+                "NEXUS — лицензия", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
 
         var nickname = NicknameBox.Text.Trim();
         if (nickname.Length is < 3 or > 16 ||
@@ -337,7 +389,7 @@ public partial class MainWindow : Window
     private void SetBusy(bool value)
     {
         _busy = value;
-        PlayButton.IsEnabled = !value;
+        PlayButton.IsEnabled = !value && _licenseValid;
         FolderButton.IsEnabled = !value;
         ModsFolderButton.IsEnabled = !value;
         NicknameBox.IsEnabled = !value;
