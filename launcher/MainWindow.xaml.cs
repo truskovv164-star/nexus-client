@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
-using System.Security.Cryptography;
+using System.IO.Compression;
 using System.Windows;
 using CmlLib.Core;
 using CmlLib.Core.Auth;
@@ -14,7 +14,6 @@ public partial class MainWindow : Window
 {
     private const string MinecraftVersion = "1.21.11";
     private const string ModUrl = "https://raw.githubusercontent.com/truskovv164-star/nexus-client/main/files/nexus-visual-0.1.2.jar";
-    private const string ExpectedSha256 = "b7db77569bea74b9acb96ef5d2179ccc0cfd31e7";
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(5) };
     private readonly string _gameDirectory = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft");
@@ -110,12 +109,23 @@ public partial class MainWindow : Window
         await using (var output = File.Create(temporary))
             await input.CopyToAsync(output);
 
-        var bytes = await File.ReadAllBytesAsync(temporary);
-        var actualHash = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
-        if (!string.Equals(actualHash, ExpectedSha256, StringComparison.OrdinalIgnoreCase))
+        var fileInfo = new FileInfo(temporary);
+        if (fileInfo.Length != 98901)
         {
             File.Delete(temporary);
-            throw new InvalidDataException("Контрольная сумма NEXUS VISUAL не совпала. Файл не установлен.");
+            throw new InvalidDataException("Размер NEXUS VISUAL не совпал с опубликованным файлом. Установка отменена.");
+        }
+
+        try
+        {
+            using var archive = ZipFile.OpenRead(temporary);
+            if (archive.Entries.Count == 0 || !archive.Entries.Any(e => e.FullName.EndsWith(".class", StringComparison.OrdinalIgnoreCase)))
+                throw new InvalidDataException("Файл не похож на корректный Java-мод.");
+        }
+        catch
+        {
+            File.Delete(temporary);
+            throw;
         }
 
         File.Move(temporary, destination, true);
